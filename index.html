@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>自分用メモ</title>
+
+  <style>
+    body {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: sans-serif;
+      line-height: 1.6;
+    }
+
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 300px;
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+    }
+
+    #message {
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>自分用メモ</h1>
+
+  <p>
+    入力した内容は、このスマホのChrome内に保存されます。
+  </p>
+
+  <textarea
+    id="memo"
+    placeholder="ここにメモを入力してください"
+  ></textarea>
+
+  <div class="buttons">
+    <button id="save" type="button">
+      保存
+    </button>
+
+    <button id="clear" type="button">
+      削除
+    </button>
+  </div>
+
+  <p id="message"></p>
+
+  <script>
+    const memo = document.getElementById("memo");
+    const saveButton = document.getElementById("save");
+    const clearButton = document.getElementById("clear");
+    const message = document.getElementById("message");
+
+    const savedMemo = localStorage.getItem("my-memo");
+
+    if (savedMemo !== null) {
+      memo.value = savedMemo;
+    }
+
+    saveButton.addEventListener("click", function () {
+      localStorage.setItem("my-memo", memo.value);
+      message.textContent = "保存しました。";
+    });
+
+    clearButton.addEventListener("click", function () {
+      const result = confirm(
+        "保存した内容を削除しますか？"
+      );
+
+      if (result) {
+        localStorage.removeItem("my-memo");
+        memo.value = "";
+        message.textContent = "削除しました。";
+      }
+    });
+  </script>
+</body>
+</html>
